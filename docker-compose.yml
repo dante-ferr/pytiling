@@ -1,0 +1,7 @@
+services:
+  demo:
+    build: .
+    image: pytiling-demo
+    user: "${UID:-1000}:${GID:-1000}"
+    volumes:
+      - ./demo-output:/out

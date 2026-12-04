@@ -3,3 +3,7 @@
 build
 __pycache__/
 .vscode
+# demo output
+demo-output/*
+!demo-output/.gitkeep
+uv.lock
