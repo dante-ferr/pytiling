@@ -1,17 +1,21 @@
-[tool.poetry]
+[project]
 name = "pytiling"
 version = "0.1.0"
-description = ""
-authors = ["Dante Ferreira"]
-packages = [{ include = "pytiling" }]
+description = "Grid/tile maps with rule-based autotiling for 2D games and level editors"
+authors = [{ name = "Dante Teles Ferreira" }]
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+    "pymunk",
+    "numpy>=2.2.6; python_version < '3.11'",
+    "numpy>=2.3.4; python_version >= '3.11'",
+    "pyglet",
+    "pillow",
+    "blinker",
+]
 
-[tool.poetry.dependencies]
-python = ">=3.10.0"
-pymunk = "*"
-numpy = "*"
-pyglet = "*"
-pillow = "*"
-blinker = "*"
+[tool.poetry]
+packages = [{ include = "pytiling" }]
 
 [build-system]
 requires = ["poetry-core>=2.0.0"]

@@ -24,7 +24,8 @@ Run the tests:
 uv run --python 3.12 --with-editable . --with pytest pytest -q   # or: make test
 ```
 
-Poetry still works as before (use Python 3.10-3.13, since the locked numpy has no 3.14 wheel):
+Any Python from 3.10 to 3.14 works (for example `--python 3.14` in the commands above).
+The metadata lives in the standard PEP 621 `[project]` table, so Poetry 2 also works:
 `poetry install && poetry run python examples/demo.py`.
 
 ## What it is
