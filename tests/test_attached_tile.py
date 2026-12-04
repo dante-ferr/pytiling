@@ -8,6 +8,18 @@ from pytiling.serialization import element_from_dict
 
 ASSETS = Path(__file__).resolve().parents[2] / "assets" / "img" / "tilesets" / "dungeon"
 
+if not ASSETS.is_dir():
+    # Standalone checkout (outside the game monorepo that ships the real art):
+    # the tests only need atlases big enough for the displays they use, so
+    # generate blank ones.
+    import tempfile
+
+    from PIL import Image
+
+    ASSETS = Path(tempfile.mkdtemp(prefix="pytiling-test-assets-"))
+    Image.new("RGBA", (13 * 16, 4 * 16)).save(ASSETS / "platforms.png")
+    Image.new("RGBA", (2 * 16, 2 * 16)).save(ASSETS / "spike_trap.png")
+
 
 def _make_tilemap() -> Tilemap:
     tilemap = Tilemap((16, 16), (10, 10), (1, 1), (64, 64))
